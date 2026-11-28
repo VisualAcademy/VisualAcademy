@@ -19,7 +19,9 @@
     [FirstName]            NVARCHAR (MAX)     NULL,
     [Gender]               NVARCHAR (MAX)     NULL,
     [LastName]             NVARCHAR (MAX)     NULL,
+    [MiddleName]           NVARCHAR (35)      NULL,
     [TenantId]             BIGINT             DEFAULT (CONVERT([bigint],(0))) NOT NULL,
+    [HasMultipleTenants]   BIT                NULL CONSTRAINT [DF_AspNetUsers_HasMultipleTenants] DEFAULT (0),
 
     [TenantName]               NVARCHAR (MAX)     Default('VisualAcademy'),
 
