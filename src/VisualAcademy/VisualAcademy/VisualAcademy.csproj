@@ -122,8 +122,8 @@
         <PackageReference Include="Azunt.AttachmentManagement" Version="1.0.0" />
         <PackageReference Include="Azunt.BundleManagement" Version="1.1.0" />
         <PackageReference Include="Azunt.InstructionManagement" Version="1.0.0" />
-        <PackageReference Include="NuGet.Packaging" Version="8.0.0" />
-        <PackageReference Include="NuGet.Protocol" Version="8.0.0" />
+        <PackageReference Include="NuGet.Packaging" Version="8.0.1" />
+        <PackageReference Include="NuGet.Protocol" Version="8.0.1" />
 
         <PackageReference Include="SQLitePCLRaw.lib.e_sqlite3" Version="3.53.3" />
         <PackageReference Include="Azunt" Version="1.2.4" />
@@ -157,16 +157,16 @@
         <PackageReference Include="Azunt.TenantSettingManagement" Version="1.0.5" />
         <PackageReference Include="Azure.Storage.Blobs" Version="12.30.2" />
         <PackageReference Include="DulPager" Version="1.0.2" />
-        <PackageReference Include="Microsoft.AspNetCore.Components.QuickGrid.EntityFrameworkAdapter" Version="11.0.0" />
-        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="11.0.0" />
-        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="11.0.0" />
-        <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="11.0.0" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.0" />
-        <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.0">
+        <PackageReference Include="Microsoft.AspNetCore.Components.QuickGrid.EntityFrameworkAdapter" Version="11.0.1" />
+        <PackageReference Include="Microsoft.AspNetCore.Diagnostics.EntityFrameworkCore" Version="11.0.1" />
+        <PackageReference Include="Microsoft.AspNetCore.Identity.EntityFrameworkCore" Version="11.0.1" />
+        <PackageReference Include="Microsoft.AspNetCore.Identity.UI" Version="11.0.1" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.SqlServer" Version="11.0.1" />
+        <PackageReference Include="Microsoft.EntityFrameworkCore.Tools" Version="11.0.1">
             <PrivateAssets>all</PrivateAssets>
             <IncludeAssets>runtime; build; native; contentfiles; analyzers; buildtransitive</IncludeAssets>
         </PackageReference>
-        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.0" />
+        <PackageReference Include="Microsoft.AspNetCore.OpenApi" Version="11.0.1" />
         <PackageReference Include="Microsoft.VisualStudio.Web.CodeGeneration.Design" Version="10.0.3" />
         <PackageReference Include="Stripe.net" Version="53.2.1" />
         <PackageReference Include="Swashbuckle.AspNetCore" Version="11.0.1" />
