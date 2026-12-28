@@ -1,155 +1,109 @@
-﻿@page 
+﻿@page
+@{
+    ViewData["Title"] = "학습 서비스";
 
-<!DOCTYPE html>
-<html lang="en">
+    var lessons = new[]
+    {
+        (Title: "Visual Studio 2026 설치하기", Description: ".NET 10 개발 환경 설정", Url: "https://youtu.be/HZoXN4fRSRs"),
+        (Title: "ASP.NET Core 10.0 프로젝트 실행", Description: "MVC, Razor Pages, Blazor Server 통합", Url: "https://youtu.be/Wtz_wVDVIKg"),
+        (Title: "Blazor Server 게시판 만들기", Description: "ArticleApp 프로젝트 시작하기", Url: "https://youtu.be/mDQ6GhjMXgU")
+    };
+}
 
-<head>
+@section Styles {
+    <link rel="stylesheet" href="~/css/azunt-services.css" asp-append-version="true" />
+}
 
-  <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1, shrink-to-fit=no">
-  <meta name="description" content="">
-  <meta name="author" content="">
+<section class="az-services az-shell-width" aria-labelledby="services-title">
+    <nav class="az-services-path" aria-label="현재 위치">
+        <a href="~/">홈</a>
+        <svg class="az-icon" aria-hidden="true"><use href="#az-i-chevron" /></svg>
+        <span aria-current="page">@ViewData["Title"]</span>
+    </nav>
 
-  <title>Modern Business - Start Bootstrap Template</title>
-
-  <!-- Bootstrap core CSS -->
-  <link href="vendor/bootstrap/css/bootstrap.min.css" rel="stylesheet">
-
-  <!-- Custom styles for this template -->
-  <link href="css/modern-business.css" rel="stylesheet">
-
-</head>
-
-<body>
-
-  <!-- Navigation -->
-  <nav class="navbar fixed-top navbar-expand-lg navbar-dark bg-dark fixed-top">
-    <div class="container">
-      <a class="navbar-brand" href="index.html">Start Bootstrap</a>
-      <button class="navbar-toggler navbar-toggler-right" type="button" data-toggle="collapse" data-target="#navbarResponsive" aria-controls="navbarResponsive" aria-expanded="false" aria-label="Toggle navigation">
-        <span class="navbar-toggler-icon"></span>
-      </button>
-      <div class="collapse navbar-collapse" id="navbarResponsive">
-        <ul class="navbar-nav ml-auto">
-          <li class="nav-item">
-            <a class="nav-link" href="about.html">About</a>
-          </li>
-          <li class="nav-item active">
-            <a class="nav-link" href="services.html">Services</a>
-          </li>
-          <li class="nav-item">
-            <a class="nav-link" href="contact.html">Contact</a>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownPortfolio" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-              Portfolio
+    <div class="az-services-banner">
+        <img src="~/images/services-roadmap.webp" asp-append-version="true"
+             width="1774" height="887" alt="" fetchpriority="high" />
+        <div class="az-services-intro">
+            <span class="az-services-guide">
+                <svg class="az-icon" aria-hidden="true"><use href="#az-i-compass" /></svg>
+                12단계 학습 가이드
+            </span>
+            <h1 id="services-title">ASP.NET Core 강의 로드맵</h1>
+            <p>C# 기초부터 Azure 배포까지<br />단계별 학습 순서를 확인하세요.</p>
+            <a class="az-button az-button-large" href="~/aspnetcore-roadmap/index.html">
+                로드맵 보기
+                <svg class="az-icon" aria-hidden="true"><use href="#az-i-arrow" /></svg>
             </a>
-            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownPortfolio">
-              <a class="dropdown-item" href="portfolio-1-col.html">1 Column Portfolio</a>
-              <a class="dropdown-item" href="portfolio-2-col.html">2 Column Portfolio</a>
-              <a class="dropdown-item" href="portfolio-3-col.html">3 Column Portfolio</a>
-              <a class="dropdown-item" href="portfolio-4-col.html">4 Column Portfolio</a>
-              <a class="dropdown-item" href="portfolio-item.html">Single Portfolio Item</a>
-            </div>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownBlog" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-              Blog
-            </a>
-            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownBlog">
-              <a class="dropdown-item" href="blog-home-1.html">Blog Home 1</a>
-              <a class="dropdown-item" href="blog-home-2.html">Blog Home 2</a>
-              <a class="dropdown-item" href="blog-post.html">Blog Post</a>
-            </div>
-          </li>
-          <li class="nav-item dropdown">
-            <a class="nav-link dropdown-toggle" href="#" id="navbarDropdownPages" data-toggle="dropdown" aria-haspopup="true" aria-expanded="false">
-              Other Pages
-            </a>
-            <div class="dropdown-menu dropdown-menu-right" aria-labelledby="navbarDropdownPages">
-              <a class="dropdown-item" href="full-width.html">Full Width Page</a>
-              <a class="dropdown-item" href="sidebar.html">Sidebar Page</a>
-              <a class="dropdown-item" href="faq.html">FAQ</a>
-              <a class="dropdown-item" href="404.html">404</a>
-              <a class="dropdown-item" href="pricing.html">Pricing Table</a>
-            </div>
-          </li>
-        </ul>
-      </div>
-    </div>
-  </nav>
-
-  <!-- Page Content -->
-  <div class="container">
-
-    <!-- Page Heading/Breadcrumbs -->
-    <h1 class="mt-4 mb-3">Services
-      <small>Subheading</small>
-    </h1>
-
-    <ol class="breadcrumb">
-      <li class="breadcrumb-item">
-        <a href="index.html">Home</a>
-      </li>
-      <li class="breadcrumb-item active">Services</li>
-    </ol>
-
-    <!-- Image Header -->
-    <img class="img-fluid rounded mb-4" src="http://placehold.it/1200x300" alt="">
-
-    <!-- Marketing Icons Section -->
-    <div class="row">
-      <div class="col-lg-4 mb-4">
-        <div class="card h-100">
-          <h4 class="card-header">Card Title</h4>
-          <div class="card-body">
-            <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sapiente esse necessitatibus neque.</p>
-          </div>
-          <div class="card-footer">
-            <a href="#" class="btn btn-primary">Learn More</a>
-          </div>
         </div>
-      </div>
-      <div class="col-lg-4 mb-4">
-        <div class="card h-100">
-          <h4 class="card-header">Card Title</h4>
-          <div class="card-body">
-            <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Reiciendis ipsam eos, nam perspiciatis natus commodi similique totam consectetur praesentium molestiae atque exercitationem ut consequuntur, sed eveniet, magni nostrum sint fuga.</p>
-          </div>
-          <div class="card-footer">
-            <a href="#" class="btn btn-primary">Learn More</a>
-          </div>
-        </div>
-      </div>
-      <div class="col-lg-4 mb-4">
-        <div class="card h-100">
-          <h4 class="card-header">Card Title</h4>
-          <div class="card-body">
-            <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sapiente esse necessitatibus neque.</p>
-          </div>
-          <div class="card-footer">
-            <a href="#" class="btn btn-primary">Learn More</a>
-          </div>
-        </div>
-      </div>
     </div>
-    <!-- /.row -->
 
-  </div>
-  <!-- /.container -->
+    <div class="az-services-groups">
+        <section aria-labelledby="lessons-title">
+            <h2 id="lessons-title">YouTube 강의</h2>
+            <ul class="az-services-list">
+                @foreach (var lesson in lessons)
+                {
+                    <li>
+                        <a href="@lesson.Url" target="_blank" rel="noopener noreferrer">
+                            <span class="az-services-icon az-services-play" aria-hidden="true">
+                                <svg viewBox="0 0 24 24" fill="currentColor"><path d="M7 5a1 1 0 0 1 1.5-.87l12 7a1 1 0 0 1 0 1.74l-12 7A1 1 0 0 1 7 19Z" /></svg>
+                            </span>
+                            <span>
+                                <strong>@lesson.Title</strong>
+                                <small>@lesson.Description</small>
+                                <span class="visually-hidden">(새 창)</span>
+                            </span>
+                            <svg class="az-icon az-services-external" aria-hidden="true"><use href="#az-i-arrow" /></svg>
+                        </a>
+                    </li>
+                }
+            </ul>
+        </section>
 
-  <!-- Footer -->
-  <footer class="py-5 bg-dark">
-    <div class="container">
-      <p class="m-0 text-center text-white">Copyright &copy; Your Website 2020</p>
+        <section aria-labelledby="practice-title">
+            <h2 id="practice-title">실습과 소스 코드</h2>
+            <ul class="az-services-list">
+                <li>
+                    <a href="~/dashboard">
+                        <span class="az-services-icon">
+                            <svg class="az-icon" aria-hidden="true"><use href="#az-i-grid" /></svg>
+                        </span>
+                        <span>
+                            <strong>실습 대시보드</strong>
+                            <small>VisualAcademy의 Blazor 예제 둘러보기</small>
+                        </span>
+                        <svg class="az-icon" aria-hidden="true"><use href="#az-i-arrow" /></svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="~/TodoListInMemory">
+                        <span class="az-services-icon az-services-todos">
+                            <svg class="az-icon" viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="m3 6 2 2 4-4m-6 12 2 2 4-4M13 6h8m-8 10h8" />
+                            </svg>
+                        </span>
+                        <span>
+                            <strong>할 일 목록 실습</strong>
+                            <small>할 일을 추가하고 완료 상태 바꿔 보기</small>
+                        </span>
+                        <svg class="az-icon" aria-hidden="true"><use href="#az-i-arrow" /></svg>
+                    </a>
+                </li>
+                <li>
+                    <a href="https://github.com/VisualAcademy/VisualAcademy" target="_blank" rel="noopener noreferrer">
+                        <span class="az-services-icon az-services-code">
+                            <svg class="az-icon" aria-hidden="true"><use href="#az-i-code" /></svg>
+                        </span>
+                        <span>
+                            <strong>VisualAcademy GitHub</strong>
+                            <small>프로젝트 소스 코드와 강의 자료 보기</small>
+                            <span class="visually-hidden">(새 창)</span>
+                        </span>
+                        <svg class="az-icon az-services-external" aria-hidden="true"><use href="#az-i-arrow" /></svg>
+                    </a>
+                </li>
+            </ul>
+        </section>
     </div>
-    <!-- /.container -->
-  </footer>
-
-  <!-- Bootstrap core JavaScript -->
-  <script src="vendor/jquery/jquery.min.js"></script>
-  <script src="vendor/bootstrap/js/bootstrap.bundle.min.js"></script>
-
-</body>
-
-</html>
+</section>

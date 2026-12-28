@@ -1,0 +1,190 @@
+/* 이 페이지에서 긴 VisualAcademy 메뉴와 계정 영역이 겹치지 않도록 합니다. */
+@media (min-width: 961px) {
+    .az-header-shell .az-primary-nav { flex: 1; }
+    .az-header-shell .az-nav-list { justify-content: space-evenly; }
+    .az-header-shell .az-top-link { padding-inline: 3px; gap: 2px; }
+    .az-header-shell .az-account-link { max-width: 108px; }
+    .az-header-shell .az-account-avatar { flex-shrink: 0; }
+}
+
+@media (min-width: 961px) and (max-width: 1050px) {
+    .az-header-shell .az-chevron { display: none; }
+}
+
+.az-services {
+    color: var(--az-ink);
+    letter-spacing: -.025em;
+    word-break: keep-all;
+    overflow-wrap: anywhere;
+    padding-bottom: clamp(44px, 6vw, 76px);
+}
+
+.az-services a:focus-visible {
+    outline: 3px solid var(--az-blue);
+    outline-offset: 4px;
+}
+
+.az-services-path {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    padding-block: 16px;
+    color: var(--az-muted);
+    font-size: 14px;
+}
+
+.az-services-path a {
+    padding: 6px 8px;
+    margin-left: -8px;
+}
+
+.az-services-path .az-icon { width: 15px; transform: rotate(-90deg); }
+
+.az-services-banner {
+    position: relative;
+    isolation: isolate;
+    overflow: hidden;
+    border-radius: 18px;
+    background: #031739;
+    color: white;
+}
+
+.az-services-banner img {
+    position: absolute;
+    inset: 0 0 0 auto;
+    width: 74%;
+    height: 100%;
+    object-fit: cover;
+    object-position: 65% 44%;
+    mask-image: linear-gradient(to right, transparent, black 38%);
+    z-index: -1;
+}
+
+.az-services-intro { padding: clamp(36px, 4vw, 52px) clamp(32px, 5vw, 64px); }
+
+.az-services-guide {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 15px;
+    font-weight: 600;
+    color: #9ed8ff;
+}
+
+.az-services-banner h1 {
+    margin: 14px 0;
+    font-size: clamp(32px, 3.6vw, 46px);
+    font-weight: 750;
+    line-height: 1.2;
+    letter-spacing: -.045em;
+    text-wrap: balance;
+}
+
+.az-services-banner p {
+    margin: 0 0 28px;
+    color: #d9e8fa;
+    line-height: 1.7;
+    font-size: 17px;
+}
+
+.az-services-banner .az-button {
+    color: #103568;
+    background: white;
+    border-radius: 8px;
+    font-size: 16px;
+    gap: 16px;
+}
+
+.az-services-banner .az-button:hover { background: #e8f5ff; text-decoration: none; }
+.az-services-banner .az-button:focus-visible { outline-color: white; }
+
+.az-services-groups {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: clamp(32px, 5vw, 64px);
+    margin-top: clamp(32px, 4vw, 48px);
+}
+
+.az-services-groups h2 {
+    margin: 0 0 18px;
+    font-size: 24px;
+    font-weight: 700;
+    letter-spacing: -.035em;
+}
+
+.az-services-list {
+    margin: 0;
+    padding: 0;
+    list-style: none;
+    border: 1px solid var(--az-line);
+    border-radius: 14px;
+}
+
+.az-services-list li + li { border-top: 1px solid #e7ecf3; }
+
+.az-services-list a {
+    display: grid;
+    grid-template-columns: auto minmax(0, 1fr) auto;
+    align-items: center;
+    gap: 16px;
+    padding: 20px;
+    color: var(--az-ink);
+}
+
+.az-services-list li:first-child a { border-radius: 14px 14px 0 0; }
+.az-services-list li:last-child a { border-radius: 0 0 14px 14px; }
+.az-services-list strong { display: block; font-size: 17px; line-height: 1.4; text-wrap: balance; }
+.az-services-list small { display: block; margin-top: 4px; color: var(--az-muted); font-size: 14px; }
+.az-services-list a > svg { color: #566a86; }
+.az-services-external { transform: rotate(-45deg); }
+.az-services-list a:is(:hover, :focus-visible) {
+    background: #f5f9ff;
+    color: var(--az-blue);
+    text-decoration: none;
+}
+
+.az-services-icon {
+    width: 48px;
+    height: 48px;
+    border-radius: 12px;
+    display: grid;
+    place-items: center;
+    color: #1267bf;
+    background: #eaf4ff;
+}
+
+.az-services-icon svg { width: 24px; height: 24px; }
+.az-services-todos { color: #00796d; background: #dff7f2; }
+.az-services-code { color: #6847b4; background: #f1ecff; }
+.az-services-play { color: #d7333b; background: #fff0f0; }
+.az-services-play svg { width: 21px; height: 21px; }
+
+@media (max-width: 960px) {
+    .az-services-banner img { width: 70%; mask-image: linear-gradient(to right, transparent 15%, black 64%); }
+    .az-services-groups { gap: 24px; }
+    .az-services-list a { gap: 12px; padding: 16px 14px; }
+    .az-services-list strong { font-size: 16px; }
+    .az-services-icon { width: 42px; height: 42px; }
+}
+
+@media (max-width: 800px) {
+    .az-services-groups { grid-template-columns: 1fr; gap: 30px; }
+    .az-services-groups h2 { margin-bottom: 12px; font-size: 21px; }
+}
+
+@media (max-width: 700px) {
+    .az-services-path { padding-block: 8px; font-size: 13px; }
+    .az-services-banner { display: flex; flex-direction: column-reverse; border-radius: 14px; }
+    .az-services-banner img {
+        position: static;
+        width: 100%;
+        height: clamp(174px, 53vw, 260px);
+        margin-top: -42px;
+        mask-image: linear-gradient(transparent, black 35%);
+    }
+    .az-services-intro { padding: 26px 22px 0; }
+    .az-services-guide { font-size: 14px; }
+    .az-services-banner h1 { font-size: clamp(26px, 6vw, 32px); margin: 12px 0; }
+    .az-services-banner p { font-size: 15px; margin-bottom: 20px; }
+    .az-services-banner .az-button { font-size: 15px; min-height: 44px; padding-inline: 16px; }
+}
