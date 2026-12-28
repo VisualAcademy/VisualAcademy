@@ -1,0 +1,16 @@
+﻿@namespace VisualAcademy.Pages
+@using Microsoft.AspNetCore.Components.Web
+
+<div class="az-about-output">
+    <button type="button" class="az-button az-button-primary" disabled="@(!RendererInfo.IsInteractive)"
+            @onclick="Add" aria-label="클릭 횟수 1 늘리기">+1</button>
+    <output>클릭 횟수 <strong>@count</strong></output>
+    <button type="button" class="az-about-reset" disabled="@(count == 0)" @onclick="() => count = 0">
+        초기화
+    </button>
+</div>
+
+@code {
+    private int count;
+    private void Add() => count++;
+}

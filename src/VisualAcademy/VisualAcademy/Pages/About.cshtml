@@ -1,108 +1,61 @@
 ﻿@page
-
 @{
-    //Layout = "_Layout";
-
-    ViewBag.Title = "About";
+    ViewData["Title"] = "VisualAcademy 소개";
 }
 
-<!-- Page Content -->
-<div class="container">
+@section Styles {
+    <link rel="stylesheet" href="~/css/azunt-about.css" asp-append-version="true" />
+}
 
-    <!-- Page Heading/Breadcrumbs -->
-    <h1 class="mt-4 mb-3">
-        About
-        <small>Subheading</small>
-    </h1>
+<section class="az-about az-shell-width" aria-labelledby="about-title">
+    <nav class="az-about-path" aria-label="현재 위치">
+        <a href="~/">홈</a>
+        <svg class="az-icon" aria-hidden="true"><use href="#az-i-chevron" /></svg>
+        <span aria-current="page">@ViewData["Title"]</span>
+    </nav>
 
-    <ol class="breadcrumb">
-        <li class="breadcrumb-item">
-            <a href="index.html">Home</a>
-        </li>
-        <li class="breadcrumb-item active">About</li>
-    </ol>
-
-    <!-- Intro Content -->
-    <div class="row">
-        <div class="col-lg-6">
-            <img class="img-fluid rounded mb-4" src="http://placehold.it/750x450" alt="">
+    <div class="az-about-hero">
+        <div class="az-about-intro">
+            <h1 id="about-title">코드로 배우는<br /><span>.NET 웹 개발</span></h1>
+            <p>VisualAcademy는 C#과 ASP.NET Core를 배우는 실습 사이트입니다. 강의에서 배운 내용을 Blazor 예제로 확인하고 직접 웹 앱을 만들어 보세요.</p>
+            <a class="az-button az-button-primary az-button-large" href="~/Services">
+                학습 서비스 보기
+                <svg class="az-icon" aria-hidden="true"><use href="#az-i-arrow" /></svg>
+            </a>
         </div>
-        <div class="col-lg-6">
-            <h2>About Modern Business</h2>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Sed voluptate nihil eum consectetur similique? Consectetur, quod, incidunt, harum nisi dolores delectus reprehenderit voluptatem perferendis dicta dolorem non blanditiis ex fugiat.</p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Saepe, magni, aperiam vitae illum voluptatum aut sequi impedit non velit ab ea pariatur sint quidem corporis eveniet. Odit, temporibus reprehenderit dolorum!</p>
-            <p>Lorem ipsum dolor sit amet, consectetur adipisicing elit. Et, consequuntur, modi mollitia corporis ipsa voluptate corrupti eum ratione ex ea praesentium quibusdam? Aut, in eum facere corrupti necessitatibus perspiciatis quis?</p>
-        </div>
+
+        <section class="az-about-demo" aria-labelledby="example-title">
+            <h2 id="example-title">
+                <svg class="az-icon" aria-hidden="true"><use href="#az-i-code" /></svg>
+                Counter.razor
+                <span>Blazor 실습</span>
+            </h2>
+            <pre><code><span>&lt;button</span> <b>@@onclick</b>=<em>"Add"</em><span>&gt;</span>+1<span>&lt;/button&gt;</span>
+클릭 횟수 <b>@@count</b>
+
+<b>@@code</b> {
+    <b>int</b> count = <em>0</em>;
+    <b>void</b> <strong>Add</strong>() =&gt; count++;
+}</code></pre>
+            <component type="typeof(VisualAcademy.Pages.AboutCounter)" render-mode="ServerPrerendered" />
+        </section>
     </div>
-    <!-- /.row -->
-    <!-- Team Members -->
-    <h2>Our Team</h2>
 
-    <div class="row">
-        <div class="col-lg-4 mb-4">
-            <div class="card h-100 text-center">
-                <img class="card-img-top" src="http://placehold.it/750x450" alt="">
-                <div class="card-body">
-                    <h4 class="card-title">Team Member</h4>
-                    <h6 class="card-subtitle mb-2 text-muted">Position</h6>
-                    <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Possimus aut mollitia eum ipsum fugiat odio officiis odit.</p>
-                </div>
-                <div class="card-footer">
-                    <a href="#">name@example.com</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-4 mb-4">
-            <div class="card h-100 text-center">
-                <img class="card-img-top" src="http://placehold.it/750x450" alt="">
-                <div class="card-body">
-                    <h4 class="card-title">Team Member</h4>
-                    <h6 class="card-subtitle mb-2 text-muted">Position</h6>
-                    <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Possimus aut mollitia eum ipsum fugiat odio officiis odit.</p>
-                </div>
-                <div class="card-footer">
-                    <a href="#">name@example.com</a>
-                </div>
-            </div>
-        </div>
-        <div class="col-lg-4 mb-4">
-            <div class="card h-100 text-center">
-                <img class="card-img-top" src="http://placehold.it/750x450" alt="">
-                <div class="card-body">
-                    <h4 class="card-title">Team Member</h4>
-                    <h6 class="card-subtitle mb-2 text-muted">Position</h6>
-                    <p class="card-text">Lorem ipsum dolor sit amet, consectetur adipisicing elit. Possimus aut mollitia eum ipsum fugiat odio officiis odit.</p>
-                </div>
-                <div class="card-footer">
-                    <a href="#">name@example.com</a>
-                </div>
-            </div>
-        </div>
-    </div>
-    <!-- /.row -->
-    <!-- Our Customers -->
-    <h2>Our Customers</h2>
-    <div class="row">
-        <div class="col-lg-2 col-sm-4 mb-4">
-            <img class="img-fluid" src="http://placehold.it/500x300" alt="">
-        </div>
-        <div class="col-lg-2 col-sm-4 mb-4">
-            <img class="img-fluid" src="http://placehold.it/500x300" alt="">
-        </div>
-        <div class="col-lg-2 col-sm-4 mb-4">
-            <img class="img-fluid" src="http://placehold.it/500x300" alt="">
-        </div>
-        <div class="col-lg-2 col-sm-4 mb-4">
-            <img class="img-fluid" src="http://placehold.it/500x300" alt="">
-        </div>
-        <div class="col-lg-2 col-sm-4 mb-4">
-            <img class="img-fluid" src="http://placehold.it/500x300" alt="">
-        </div>
-        <div class="col-lg-2 col-sm-4 mb-4">
-            <img class="img-fluid" src="http://placehold.it/500x300" alt="">
-        </div>
-    </div>
-    <!-- /.row -->
-
-</div>
-<!-- /.container -->
+    <nav class="az-about-links" aria-label="학습 자료">
+        <a href="~/aspnetcore-roadmap/index.html">
+            <svg class="az-icon" aria-hidden="true"><use href="#az-i-compass" /></svg>
+            <span><strong>강의 로드맵</strong>기초부터 배포까지 12단계 학습 순서</span>
+            <svg class="az-icon" aria-hidden="true"><use href="#az-i-arrow" /></svg>
+        </a>
+        <a href="~/dashboard">
+            <svg class="az-icon" aria-hidden="true"><use href="#az-i-grid" /></svg>
+            <span><strong>실습 대시보드</strong>브라우저에서 실행하는 Blazor 예제</span>
+            <svg class="az-icon" aria-hidden="true"><use href="#az-i-arrow" /></svg>
+        </a>
+        <a href="https://github.com/VisualAcademy/VisualAcademy" target="_blank" rel="noopener noreferrer">
+            <svg class="az-icon" aria-hidden="true"><use href="#az-i-code" /></svg>
+            <span><strong>GitHub 저장소<span class="visually-hidden"> (새 창)</span></strong>프로젝트 소스 코드와 강의 자료</span>
+            <svg class="az-icon" aria-hidden="true"><use href="#az-i-arrow" /></svg>
+        </a>
+    </nav>
+</section>
