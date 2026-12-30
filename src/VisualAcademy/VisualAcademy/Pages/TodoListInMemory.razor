@@ -1,50 +1,185 @@
 ﻿@page "/TodoListInMemory"
-@using VisualAcademy.Models;
+@using VisualAcademy.Models
 
-<h3>초간단 인-메모리 TODO 리스트</h3>
+<PageTitle>할 일 목록 - VisualAcademy</PageTitle>
 
-<h4>할 일이 총 @todos.Count(t => !t.IsDone)개 남았습니다.</h4>
+@{
+    var completed = todos.Count(todo => todo.IsDone);
+    var remaining = todos.Count - completed;
+    var percent = todos.Count == 0 ? 0 : (int)Math.Round(100.0 * completed / todos.Count);
+    var visible = todos.Where(todo => filter == null || todo.IsDone == filter).ToList();
+}
 
-<hr />
+<section class="todo az-va-dashboard-section" aria-labelledby="todo-title" inert="@(!RendererInfo.IsInteractive)">
+    <div class="heading">
+        <svg viewBox="0 0 24 24" aria-hidden="true">
+            <path d="m3 6 2 2 4-4m-6 13 2 2 4-4M13 6h8M13 17h8" />
+        </svg>
+        <div>
+            <h1 id="todo-title">할 일 목록</h1>
+            <p>실습용 목록은 새로고침하면 초기화됩니다.</p>
+        </div>
+    </div>
 
-<form @onsubmit="@Save">
-    할 일 추가: <input @bind="@newTodo" />
-    <input type="button" value="추가" @onclick="@Save" />
-</form>
+    <div class="summary">
+        <div class="progress-text" role="status">
+            <strong>남은 할 일 <span>@remaining</span>개</strong>
+            <span>@(todos.Count)개 중 @(completed)개 완료</span>
+        </div>
+        <progress value="@completed" max="@Math.Max(1, todos.Count)" aria-label="할 일 완료율">@percent%</progress>
+        <b>@percent%</b>
+    </div>
 
-<hr />
+    <form @onsubmit="Add" @onsubmit:preventDefault>
+        <input @ref="newInput" @bind="newTitle" @bind:event="oninput" aria-label="새 할 일"
+               placeholder="할 일 입력" autocomplete="off" />
+        <button class="primary" type="submit" disabled="@string.IsNullOrWhiteSpace(newTitle)">
+            <svg viewBox="0 0 24 24" aria-hidden="true"><path d="M12 5v14M5 12h14" /></svg>
+            추가
+        </button>
+    </form>
 
-<ul>
-    @foreach (var todo in todos)
+    <div class="filters" role="group" aria-label="완료 상태별 보기">
+        <button aria-pressed="@(filter == null ? "true" : "false")" @onclick="() => SetFilter(null)">전체 <span>@todos.Count</span></button>
+        <button aria-pressed="@(filter == false ? "true" : "false")" @onclick="() => SetFilter(false)">미완료 <span>@remaining</span></button>
+        <button aria-pressed="@(filter == true ? "true" : "false")" @onclick="() => SetFilter(true)">완료 <span>@completed</span></button>
+    </div>
+
+    @if (visible.Count == 0)
     {
-        <li>
-            <input type="checkbox" @bind="@todo.IsDone" />
-            <input @bind="@todo.Title" size="30" />
-        </li>
+        <p class="empty">@(filter switch
+        {
+            true => "완료한 일이 없습니다.",
+            false => "남은 할 일이 없습니다.",
+            _ => "목록이 비어 있습니다. 새 할 일을 추가해 보세요."
+        })</p>
     }
-</ul>
+    else
+    {
+        <ul>
+            @foreach (var todo in visible)
+            {
+                <li @key="todo.Id">
+                    @if (editing == todo)
+                    {
+                        <form class="edit" @onsubmit="SaveEdit" @onsubmit:preventDefault @onkeydown="CancelOnEscape">
+                            <input @ref="editInput" @bind="editTitle" @bind:event="oninput" aria-label="할 일 수정" />
+                            <button type="submit" class="primary" disabled="@string.IsNullOrWhiteSpace(editTitle)">저장</button>
+                            <button type="button" @onclick="CancelEdit">취소</button>
+                        </form>
+                    }
+                    else
+                    {
+                        <label>
+                            <input type="checkbox" @bind="todo.IsDone" />
+                            <span>@todo.Title</span>
+                        </label>
+                        <button class="icon" title="수정" aria-label="@($"{todo.Title} 수정")" @onclick="() => BeginEdit(todo)">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="m15 5 4 4M4 20l4-1L21 6l-4-4L4 15z" />
+                            </svg>
+                        </button>
+                        <button class="icon remove" title="삭제" aria-label="@($"{todo.Title} 삭제")" @onclick="() => Remove(todo)">
+                            <svg viewBox="0 0 24 24" aria-hidden="true">
+                                <path d="M3 6h18M9 6V3h6v3M6 6l1 15h10l1-15M10 10v7m4-7v7" />
+                            </svg>
+                        </button>
+                    }
+                </li>
+            }
+        </ul>
+    }
 
+    @if (removed != null)
+    {
+        <div class="undo" role="status">
+            <span>할 일을 삭제했습니다.</span>
+            <button @onclick="Undo">실행 취소</button>
+        </div>
+    }
+</section>
 
 @code {
-    //[!] 코드 영역은 코드 숨김(Code-Behind) 클래스 파일에 작성 가능
-
-    // 모델/뷰모델 클래스: 현재는 단순한 문자열 하나
-    private string newTodo = "";
-
-    // 할 일 목록 담을 그릇
-    private IList<TodoItem> todos = new List<TodoItem>();
-
-    // 페이지 로드
-    protected override void OnInitialized()
+    private readonly List<TodoItem> todos = new()
     {
-        // 초기 데이터 가져오기: 일반적으로 Database/Web API 사용
-        todos.Add(new TodoItem { Id = 1, Title = "VisualAcademy에서 Blazor 공부", IsDone = true });
+        new TodoItem { Id = 1, Title = "VisualAcademy에서 Blazor 공부", IsDone = true }
+    };
+
+    private int nextId = 2;
+    private bool? filter; // null은 전체, true와 false는 IsDone 상태에 대응합니다.
+    private string newTitle = string.Empty;
+    private string editTitle = string.Empty;
+    private TodoItem? editing;
+    private TodoItem? removed;
+    private int removedIndex;
+    private ElementReference newInput;
+    private ElementReference editInput;
+    private bool focusEdit;
+
+    private async Task Add()
+    {
+        if (string.IsNullOrWhiteSpace(newTitle)) return;
+
+        todos.Add(new TodoItem { Id = nextId++, Title = newTitle.Trim() });
+        newTitle = string.Empty;
+        if (filter == true) SetFilter(null);
+        await newInput.FocusAsync();
     }
 
-    // 메서드: 버튼에 대한 저장 기능을 처리한다고하여 이벤트 처리기(Handler)로 표현
-    protected void Save()
+    private void SetFilter(bool? value)
     {
-        todos.Add(new TodoItem { Title = newTodo });
-        newTodo = string.Empty;
+        filter = value;
+        if (editing != null && filter != null && editing.IsDone != filter) CancelEdit();
+    }
+
+    private void BeginEdit(TodoItem todo)
+    {
+        editing = todo;
+        editTitle = todo.Title;
+        focusEdit = true;
+    }
+
+    protected override async Task OnAfterRenderAsync(bool firstRender)
+    {
+        if (focusEdit)
+        {
+            focusEdit = false;
+            await editInput.FocusAsync();
+        }
+    }
+
+    private void SaveEdit()
+    {
+        if (editing == null || string.IsNullOrWhiteSpace(editTitle)) return;
+        editing.Title = editTitle.Trim();
+        CancelEdit();
+    }
+
+    private void CancelOnEscape(KeyboardEventArgs args)
+    {
+        if (args.Key == "Escape") CancelEdit();
+    }
+
+    private void CancelEdit()
+    {
+        editing = null;
+        focusEdit = false;
+    }
+
+    private void Remove(TodoItem todo)
+    {
+        var index = todos.IndexOf(todo);
+        if (index < 0) return;
+        removedIndex = index;
+        removed = todo;
+        todos.RemoveAt(removedIndex);
+    }
+
+    private void Undo()
+    {
+        if (removed == null) return;
+        todos.Insert(removedIndex, removed);
+        if (filter != null && filter != removed.IsDone) SetFilter(null);
+        removed = null;
     }
 }
